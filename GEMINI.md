@@ -32,6 +32,11 @@
 - **交流与教学方式**：全程中文交流与中文注释；先讲「为什么」再讲「怎么写」。
 - **练习边界**：遇到练习模块（如 `fufu-spring-p01`、`*-pNN` 或课程整章练习），**不主动代写练习答案**，以出题（题目 + 验收标准）、排查、验收为主，并按对应 `CLAUDE.md` 更新进度表。
 - **通用环境**：本机装有 JDK 21/25/27（PATH 默认 java 是 27），新工程统一按 **JDK 21** 编译；Maven 3.10；远端 MySQL 经本机 **`127.0.0.1:3307`** 端口转发（不是 3306）；数据库账号密码只放本地 `jdbc.properties` / `application.yml`，不写入文档。
+- **Java 编码与注释规范（薄指针，SSOT 见知识库 `01-learn/04-CS/07-CleanCode/99-速查表-CleanCode.md`）**：
+  - **命名**：见名知意，集合用复数、Map 用 `valueByKey`、布尔用正向 `is/has/can`（POJO 字段不加 `is`），禁用魔法值、数字后缀与生僻缩写；
+  - **注释**：代码自解释 What/How，中文注释只写 **Why / 业务约束 / 踩坑警示 / 对外契约 Javadoc / 带责任人日期的 TODO**，严禁复述语法的废话注释、空壳 Javadoc 与注释掉的死代码；
+  - **函数与参数**：单一职责 + 卫语句早返回（嵌套 `≤ 3` 层、认知复杂度 `≤ 15`），`3+` 相关参数用 JDK 21 `record` 封装，禁用布尔 Flag 参数；
+  - **异常、空安全与资源**：不吞异常、不重复打 `log.error`；集合不返回 `null`（用 `List.of()`），单值可空用 `Optional`（禁作参数/字段）；流与连接必走 `try-with-resources`，`ThreadLocal` 必在 `finally`/`afterCompletion` 清理；业务类统一 `private final` 构造器注入，禁残存 `System.out.println`。
 
 ---
 
@@ -58,6 +63,7 @@
 - Spring：`01-learn/02-Framework/01-Spring/00-INDEX-Spring.md`
 - Spring Boot：`01-learn/02-Framework/03-SpringBoot/00-INDEX-SpringBoot.md`
 - 数据结构：`01-learn/04-CS/`（先查 `00-Meta/01-INDEX.md` 确认具体目录）
+- 代码整洁与编码规范：`01-learn/04-CS/07-CleanCode/00-INDEX-CleanCode.md`（日常速查直达 `99-速查表-CleanCode.md`）
 - 算法与刷题：`07-Algorithms/NN-专题/`（专题索引 `00-INDEX-<专题>.md`，单题 `LCxxxx-题名.md`）
 
 ---

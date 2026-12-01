@@ -33,6 +33,15 @@
 
 > 通用环境提醒：本机装有 JDK 21/25/27（PATH 默认 java 是 27），各工程统一按 **JDK 21** 编译；Maven 3.10；远端 MySQL 经本机 **`127.0.0.1:3307`** 端口转发（不是 3306），账号密码只放本地配置文件，不写进文档。
 
+## Java 编码与注释规范（薄指针）
+
+完整细则与 Code Review 清单统一维护在知识库唯一真理源（SSOT）：`01-learn/04-CS/07-CleanCode/99-速查表-CleanCode.md`（写代码、加注释或做 Review 需要细则时按需查阅）：
+
+- **命名**：见名知意，集合用复数、Map 用 `valueByKey`、布尔用正向 `is/has/can`（POJO 字段不加 `is`），禁用魔法值、数字后缀与生僻缩写；
+- **注释**：代码自解释 What/How，中文注释只写 **Why / 业务约束 / 踩坑警示 / 对外契约 Javadoc / 带责任人日期的 TODO**，严禁复述语法的废话注释、空壳 Javadoc 与注释掉的死代码；
+- **函数与参数**：单一职责 + 卫语句早返回（嵌套 `≤ 3` 层、认知复杂度 `≤ 15`），`3+` 相关参数用 JDK 21 `record` 封装，禁用布尔 Flag 参数；
+- **异常、空安全与资源**：不吞异常、不重复打 `log.error`；集合不返回 `null`（用 `List.of()`），单值可空用 `Optional`（禁作参数/字段）；流与连接必走 `try-with-resources`，`ThreadLocal` 必在 `finally`/`afterCompletion` 清理；业务类统一 `private final` 构造器注入，禁残存 `System.out.println`。
+
 ## 笔记中仍需实机确认的点
 
 下面几条已按官方文档、随包 Keymap 或源码字节码核对过，但受本机环境限制没做真机验证。改到相关章节时先实测，确认后删掉对应条目：
