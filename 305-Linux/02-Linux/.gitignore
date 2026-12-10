@@ -1,0 +1,13 @@
+# 严禁提交真实服务器 IP、密钥、环境变量与运行产生的大日志/堆转储
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.log
+*.log.gz
+*.hprof
+*.pcap
+.DS_Store
