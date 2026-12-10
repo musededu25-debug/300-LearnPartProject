@@ -29,6 +29,7 @@
 | `303-Java/007-CS/001-dataStructure/` | 🟢 持续刷题 | 数据结构与 LeetCode 题解（JDK 21，单模块 Maven，见 `CLAUDE.md`） |
 | `303-Java/006-Mybatis/heima/` | 🟡 阶段练习 | 黑马 MyBatis 课程（JDK 17，多模块父工程，见 `CLAUDE.md`） |
 | `303-Java/005-SpringMVC/heima/` | ✅ 已完结 | 黑马 SpringMVC 课程（JDK 17 + Tomcat 11，保留复习，见 `CLAUDE.md`） |
+| `305-Linux/02-Linux/` | 🟢 Linux 实战 | Linux 部署、排障与内核底座 `.sh` 实验仓 + 跨会话学习进度中枢（见 `305-Linux/02-Linux/CLAUDE.md`） |
 | `303-Java/001`–`004`、`009-tools` | 📦 历史归档 | 早期 JavaSE / JavaWeb / Maven / 旧 Spring 练习，非必要不翻阅 |
 
 > 通用环境提醒：本机装有 JDK 21/25/27（PATH 默认 java 是 27），各工程统一按 **JDK 21** 编译；Maven 3.10；远端 MySQL 经本机 **`127.0.0.1:3307`** 端口转发（不是 3306），账号密码只放本地配置文件，不写进文档。

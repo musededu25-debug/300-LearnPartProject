@@ -25,7 +25,8 @@
 | `303-Java/006-Mybatis/heima/` | 🟡 阶段练习 | 黑马 MyBatis 课程（JDK 17，多模块父工程） | `303-Java/006-Mybatis/heima/CLAUDE.md` |
 | `303-Java/005-SpringMVC/heima/` | ✅ 已完结 | 黑马 SpringMVC 课程（JDK 17 + Tomcat 11，保留复习） | `303-Java/005-SpringMVC/heima/CLAUDE.md` |
 | `303-Java/001`–`004`、`009-tools` | 📦 历史归档 | 早期 JavaSE / JavaWeb / Maven / 旧 Spring / 工具练习，非必要不翻阅 | — |
-| `301-HTML`、`302-CSS`、`304-Mysql`、`305-Linux` | 📦 独立/基础练习 | 前端、MySQL、Linux/OS 基础练习目录，仅在明确提及对应主题时进入 | — |
+| `305-Linux/02-Linux/` | 🟢 Linux 实战 | Linux 部署、排障与容器内核底座实验脚本仓（配套跨会话进度与双 AI 反哺中枢） | `305-Linux/02-Linux/CLAUDE.md` |
+| `301-HTML`、`302-CSS`、`304-Mysql`、`305-Linux/01-OS` | 📦 独立/基础练习 | 前端、MySQL、OS 随堂代码练习目录，仅在明确提及对应主题时进入 | — |
 
 ### 通用协作与环境约定
 
