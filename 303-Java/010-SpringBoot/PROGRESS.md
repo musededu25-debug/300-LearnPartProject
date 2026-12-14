@@ -8,12 +8,12 @@
 
 ## 1. 当前作战坐标与下次开局第一件事
 
-- **当前激活轨道**：`轨道 A · 后端 CRUD + 缓存最小闭环轨`（总路线见 Obsidian `95-学习指南`）
-- **轨道 A 时间盒预算**：封顶 `10 ~ 14 小时`（目前已投入：约 `3 小时`，已过 `01–02` 章）
-- **🎯 下次开局断点（新开对话框第一件事）**：
-  1. **前 5 分钟闪回自测**：合上笔记，接受 Gemini 对下方待抽查项的快速口述/手写校验；
-  2. **第 `03` 章收尾验收（切片测试补跑）**：在 `fufu-springboot-demo1` 或 `fufu-springboot-demo2` 引入 `spring-boot-starter-webmvc-test`，**先刻意不引该依赖复现一次 Boot 4 拆包编译报错**，再独立手写 `@WebMvcTest` + `@MockitoBean` + `MockMvc`（或 `RestTestClient`）断言并跑通 `mvn test`（全绿后将 `03` 章升为 `待复习`）；
-  3. **推进第 `04` 章**：新建 `fufu-springboot-mybatis` 子模块，通过本地 `application-local.yml` 连接远端 MySQL `127.0.0.1:3307`，完成最小 CRUD 与 `@Transactional` 回滚测试。
+- **当前激活轨道**：`W1 地基补齐与手感唤醒轨`（详见 Obsidian `02-Goals.md` 与 `07-SkillRadar.md`）
+- **当前脚手架档位**：`🟢 L1 领航带敲档 → 🔵 L2 骨架挖空档`（严禁跨级纯盲敲硬拔！）
+- **🔥 明日/下次开机「2 分钟无脑点火第 1 步」（海明威点火口）**：
+  1. **零思考热身（2 分钟）**：打开终端进入 `303-Java/010-SpringBoot`，敲 `mvn -pl fufu-springboot-demo1 test` 先看一眼现有测试跑出绿条热手；
+  2. **L1 破冰收尾 `03` 章（25 分钟）**：由教练直接给出 `HelloControllerSliceTests` 的完整 `import static` 架子（只留 2 个核心 `@MockitoBean` / `given` 空位给你填），轻松跑绿 `@WebMvcTest` 把第 `03` 章销号；
+  3. **衔接 W1 核心补课**：花 1.5 小时用 L1 小实验吃透 **Java Lambda / Stream 四大常用操作**，随后领取 **MySQL 多表联查 + 事务 + 索引精选视频挑食单**（连 `127.0.0.1:3307` 实敲 SQL，为 W2 开启 `fufu-techbrain-backend` 打牢数据库地基）。
 
 ---
 
@@ -26,7 +26,7 @@
 | **A** | `01` | Spring Boot 快速入门与起步依赖 | 🟢 待复习 | `fufu-springboot-demo1` 已跑通启动类、分层、`mvn test` 与 Fat Jar | 2026-11-25 |
 | **A** | `02` | 配置体系、YAML 数据绑定与多环境 | 🟢 待复习 | `demo1`/`demo2` 已跑通 YAML + `record` + `@ConfigurationPropertiesScan` + `@Value` | 2026-11-25 |
 | **A** | `03` | Spring Boot 测试：JUnit 6 与切片测试 | 🟡 学习中 | `demo1` 已有 `@SpringBootTest`；概念已通读，**待补跑 `webmvc-test` + `@WebMvcTest` + `@MockitoBean`** | 2026-12-11 |
-| **A** | `04` | 数据访问：整合 MyBatis、数据源与 SSM 实战 | ⏳ 未开始 | 下一章目标：新建 `fufu-springboot-mybatis`，连 `127.0.0.1:3307` + `@Transactional` | 2026-12-11 |
+| **A** | `04` | 数据访问：整合 MyBatis、数据源与 SSM 实战 | ⏳ 未开始 | 下一章目标：新建 `fufu-techbrain-backend` 演进主工程，连 `127.0.0.1:3307` + `@Transactional` | 2026-12-14 |
 | **A** | `06` | Web 实战：参数校验、全局异常、JWT 与 ThreadLocal | ⏳ 未开始 | 重点独立手写分组校验、`@RestControllerAdvice`、`HandlerInterceptor` + `afterCompletion` 清理 | 2026-12-11 |
 | **A** | `07` | 工程集成：文件上传 OSS、Redis 令牌失效与部署 | ⏳ 未开始 | 重点跑通 Redis 令牌主动失效与 Fat Jar / `systemd` / Docker 分层打包 | 2026-12-11 |
 | B | `09` | 企业级 Web 工程能力：OpenAPI、异步、定时与缓存 | ⏳ 未开始 | 项目期触发：有界 `@Async` 线程池、`TaskDecorator`、缓存与 `SseEmitter` 流式 | 2026-12-11 |
@@ -40,9 +40,8 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **A** | `fufu-springboot-demo1` | `01` / `02` / `03` | 🟢 基础通过（待补切片测试） | 已含 `FufuBootDemo1Application`、`HelloController`、`InfoController`、`HelloService`、`EnterpriseProperties`、`application.yml` 与基础 `@SpringBootTest` |
 | **A** | `fufu-springboot-demo2` | `02` / `03` | 🟢 基础通过（待补切片测试） | 已含 `StudentProperties`（`record` + `@ConfigurationPropertiesScan`）、`ProfileController`、`application.yaml` 与基础测试 |
-| **A** | `fufu-springboot-mybatis` | `04` | ⬜ 待建 | 连接 `127.0.0.1:3307`，使用 `mybatis-spring-boot-starter:4.1.0` + `application-local.yml` |
-| **A/B** | `fufu-springboot-bigevent`（或精简核心后端模块） | `06` / `07` / `09` / `10` | ⬜ 待建 | 只做核心闭环（校验/全局异常/JWT+Redis/异步/Actuator），**不抄冗余百集 CRUD** |
-| C | `fufu-greeting-spring-boot-starter` | `05` / `08` | ⬜ 待建 | 面试期手写 Boot 4 现代 Starter 并本地 `mvn install` 验真 |
+| **A → B** | **`fufu-techbrain-backend`**<br>*(唯一演进主战骨架)* | `04` / `06` / `07` / `09` / `10` | ⬜ W1 Day3 启动 | **终结碎片 Demo**：围绕 `TechBrain` 核心业务表一路演进，串联 MySQL `3307` 事务、校验/全局异常、JWT+Redis 双令牌、缓存互斥锁、Lua 限流、异步 MDC 线程池与 SSE 流式网关，直通云服务器 Docker 上线 |
+| C | `fufu-greeting-spring-boot-starter` | `05` / `08` | ⬜ 面试期按需建 | 2 月开投后二刷源码期手写 Boot 4 现代 Starter 并本地 `mvn install` 验真 |
 
 ---
 
@@ -56,7 +55,15 @@
 
 ---
 
-## 4. 历史里程碑与已解决归档
+## 4. LearningOS 系统体感采样池（供周日自演进校准读取）
+
+> 每次伴学结束时追加 1 行真实体感（耗时匹配度 / 需求卡颗粒度 / 口述流畅度 / 流程摩擦点），周日晚复盘后归档清理。
+
+- `2026-12-14 [基线初始化]`：接入 `06-LearningOS v1.0`——切换为单一演进工程 `fufu-techbrain-backend`、平日原地秒更本文件免搬运、新增通关必考「90 秒面试官夺命 2 连问」。
+
+---
+
+## 5. 历史里程碑与已解决归档
 
 - **2026-11-25（工程初始化 & 01–02 章过关）**：初始化 `010-SpringBoot` 多模块父工程（Spring Boot `4.1.3` / Spring `7.0.11` / JDK `21` / Tomcat `11.0.27` / JUnit `6.0.3`）；`demo1`、`demo2` 启动与 `mvn test` 全绿，实测 `GET /hello` 返回 200 并验证 Tomcat 11 中文 URL 编码规则。
 - **2026-12-11（学习体系升级）**：落地 `95-学习指南` 三轨非线性路线、防打字机 20%/80% 记忆分层、三级盲区熔断协议，以及 `CLAUDE.md` / `PROGRESS.md` / `GEMINI-COACH.md` 三文件解耦闭环。
