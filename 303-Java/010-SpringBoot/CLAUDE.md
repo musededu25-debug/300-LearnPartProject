@@ -9,8 +9,9 @@
 | 角色 | 文件路径 | 唯一职责 |
 | :--- | :--- | :--- |
 | **工程路由（本文件）** | `303-Java/010-SpringBoot/CLAUDE.md` | Maven 多模块约定、Boot 2→4 硬断点对照、JDK 21 命令与安全护栏 |
-| **进度与错题台账** | `303-Java/010-SpringBoot/PROGRESS.md` | 章节与子模块实时验收进度、下次开局断点、坏味道/错题销号台账（SSOT） |
-| **伴学教练指令源** | `303-Java/010-SpringBoot/GEMINI-COACH.md` | 双 AI 伴学规约、需求驱动防打字机规则、CleanCode 审查红线与下课交接单 |
+| **全局进度与反哺台账** | `PROGRESS.md`（仓库根目录唯一） | 实时点火步、活跃错题销号计数、待反哺笔记问题池（SSOT） |
+| **全局伴学教练总入口** | `COACH.md`（仓库根目录唯一） | 自适应 `L1→L4` 施教、实时记进度与一键生成改笔记指令 |
+| **主战全栈项目** | `306-Projects/techbrain/` | W2 起启动的唯一演进主战项目（`backend/`、`frontend/`、`deploy/`），与本目录基础练习 `demo1~3` 物理隔离 |
 | **Obsidian 主题笔记** | `01-learn/02-Framework/03-SpringBoot/00-INDEX-SpringBoot.md` | 完整 `01–10` 章 + `95-学习指南` / `96-全景串联` / `97-练习路线` / `98-附录` / `99-速查表` |
 | **编码规范红线** | `01-learn/04-CS/07-CleanCode/99-速查表-CleanCode.md` | 命名、卫语句、构造器注入、空安全、中文 Why 注释唯一真理源 |
 
@@ -24,13 +25,11 @@
 
 ```text
 010-SpringBoot/
-├── CLAUDE.md                        # 本文件（工程路由与版本硬断点）
-├── PROGRESS.md                      # 实时进度、子模块验收与错题销号台账
-├── GEMINI-COACH.md                  # 伴学教练唯一指令源
+├── CLAUDE.md                        # 本文件（工程路由与 Boot 2→4 版本硬断点）
 ├── pom.xml                          # 聚合父工程（spring-boot-starter-parent:4.1.3）
-├── fufu-springboot-demo1/           # 01/02/03 章：快速入门、配置对照与测试
+├── fufu-springboot-demo1/           # 01/02/03 章：快速入门、配置对照与切片测试
 ├── fufu-springboot-demo2/           # 02/03 章：YAML + record 绑定与多环境
-└── fufu-springboot-demo3-se/        # W1 JavaSE 工程强化沙盒：集合 / Lambda / Stream 场景演练（独立 POM 4.2.0）
+└── fufu-springboot-demo3-se/        # W1 JavaSE 工程强化靶场：集合 / Lambda / Stream 演练（独立 POM 4.2.0）
 ```
 
 - **Maven 子模块 vs 包分层**：按独立依赖组合新建 Maven 子模块（坐标 `com.fufu:fufu-springboot-<名>`，在父 `pom.xml` `<modules>` 登记）；同一应用内部按 `controller` / `service` / `mapper` / `pojo` / `config` / `exception` 分包，用到再建。

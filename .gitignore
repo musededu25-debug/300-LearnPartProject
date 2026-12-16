@@ -53,6 +53,27 @@ build/
 Thumbs.db
 
 
+# =========================
+# 本地敏感凭据与私有环境配置（严禁入库，仅允许提交 *.example 模板）
+# =========================
+**/jdbc.properties
+**/db.properties
+**/druid.properties
+**/application-local.yml
+**/application-local.yaml
+**/application-secret.yml
+**/application-secret.yaml
+**/*-local.properties
+**/*-local.yml
+**/*-local.yaml
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+!**/*.example
+
 Review/
 
 303-Java/002-JavaWeb

@@ -94,20 +94,17 @@ mvn -q -Dtest=LC0001TwoSumTest test        # 安静模式，只看失败
 4. 跑 `mvn -Dtest=LCxxxx题名Test test`，绿了再继续。
 5. 如果这题值得记录，按第六节同步到笔记。
 
-## 六、笔记同步（Obsidian）
+## 六、笔记同步（Obsidian ·「专题母题制」减负双端分工）
 
-**总规则以项目根 `/Users/m/Home/300-ProjectHome/300-LearnPartProject/CLAUDE.md` 为准**，这里只记本工程的落点：
+**全局路径与读取协议统一见仓库根 [`GEMINI.md`](../../../GEMINI.md)**（macOS 库根 `/Users/m/Home/200-MarkdownHome/version_2`；Windows 库根 `A:\01-home\200-MarkdownHome\01-\obsidian_version2`），本工程采用**「专题母题制」**保护刷题心流，消除双端重复搬运：
 
-- 知识库：`/Users/m/Home/200-MarkdownHome/version_2`
-- 数据结构本体知识（实现、复杂度、适用场景）→ `01-learn/04-CS/` 下的 DataStructures 主题。
-  - 先按 `00-Meta/02-SPEC.md` 分配编号并登记，再更新 `00-Meta/01-INDEX.md` 的「主题直达」；不要凭记忆建目录。
-- 刷题与专题套路 → `07-Algorithms/NN-专题/`：
-  - 一个专题一个 `00-INDEX-<专题>.md`
-  - 一道题一篇 `LCxxxx-题名.md`
-- 写/改笔记前：先走 `00-Meta/00-README.md` 的 AI 读取协议 → `01-INDEX.md` → 目标索引；再读 `02-SPEC.md`；并调用 `obsidian-markdown` skill。不要凭记忆写 Obsidian 语法。
-- **分工**：代码以本仓库为准；笔记只放「思路、模板、卡点、复杂度、复习记录」，不要复制整份可运行代码，避免两边不同步。
-- **回链**：题解类 Javadoc 里写笔记的相对路径（如 `07-Algorithms/01-双指针/LC0015-三数之和.md`），笔记里可写本仓库文件路径。
-- 同步时机：一个专题告一段落，或某道题值得复盘时；不要每改一行代码就动笔记，一次只改目标文件。
+1. **一遍顺过的常规题 / 简单热身题（免建单题 `.md`）**：
+   - **代码与思路全留本仓库**：题解类顶部中文 Javadoc 写清「一句话思路 + 循环不变量 + 时间/空间复杂度」，配合同包 JUnit 单测跑绿即完成；
+   - **Obsidian 仅记 1 行台账**：在所属专题笔记 `07-Algorithms/NN-专题/00-INDEX-<专题>.md` 的「题目表」追加 1 行（题号 + 难度 + 一句话套路识别信号），**不新建单独的 `LCxxxx.md` 文件**。
+2. **卡壳题 / 高频经典母题 / 需二刷错题（精选建档）**：
+   - 在所属专题目录下套用 `problem.md` 建独立 `LCxxxx-题名.md`；
+   - **代码贴法统一口径**：允许在单题笔记中贴精简的核心 `Solution` 方法（15~25 行核心算法逻辑，不贴包声明与 JUnit 样板），重点写透「暴力卡在哪 → 正解观察 → 我踩过的边界反例」，供二刷遮挡复盘；修改完运行 `python 00-Meta/scripts/qa_obsidian.py 07-Algorithms` 保持 0 断链。
+3. **数据结构本体原理**（手写底层结构、复杂度推导、工程对照）→ 归口 `01-learn/04-CS/03-DataStructures/`。
 
 ## 七、明确不要做的事
 
