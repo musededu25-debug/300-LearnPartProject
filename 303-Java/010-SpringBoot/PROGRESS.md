@@ -8,19 +8,23 @@
 
 ## 1. 当前作战坐标与下次开局第一件事
 
-- **当前激活轨道**：`W1 地基补齐与手感唤醒轨 · 路线 A（集合强化 -> Stream 流打通）`（跨端无缝交接：中午 macOS -> 下午 Windows）
-- **2026-12-16 上午已完成（macOS 端）**：
+- **当前激活轨道**：`W1 地基补齐与手感唤醒轨 · 路线 A（集合刷题桥接强化 -> Stream 流打通）`（准备切入 Gemini 伴学接力）
+- **2026-12-16 已完成**：
   1. ✅ 看完黑马《集合进阶》全部工程挑食视频（上篇 `01–17` + 下篇 `06–10` / `19–20` / `24-集合嵌套`）；
-  2. ✅ 亲手跑绿 `fufu-springboot-demo3-se` 中的 `TechBrainCollectionPracticeTest`（3 关）+ `CollectionMuscleTrainingTest`（4 道强化加练，已修复训练 1 增强 `for` 删除坑与训练 2 打擂台，并完成训练 4 L3 从空白独立手写 `List<Note> 转 Map<Long, Note>`，熟练度持续提升中）；
-  3. ✅ 已生成 Obsidian 精修笔记 `01-learn/01-Language/01-JavaSE/14-函数式编程Lambda与Stream.md` 供午间导读，并在 `demo3-se` 预置好下午接力实验类 `chapter_stream/StreamL1GuidedTest.java`。
-- **当前脚手架档位**：**`🟢 真 L1 领航对照带敲 → 🔵 L2 梯度加练`**（重要交接提示给下午 Windows 端 AI：用户刚恢复写代码手感，思考需要充分时间，**对未敲过的 Stream / `::` / `Collectors` 严禁跨级考纯盲敲**，务必对照上午 `for` 循环逐行讲透再练！）
-- **🔥 下午换 Windows 开机「2 分钟无脑点火第 1 步」（海明威点火口）**：
+  2. ✅ 亲手跑绿 `fufu-springboot-demo3-se` 中的 `TechBrainCollectionPracticeTest`（3 关）+ `CollectionMuscleTrainingTest`（4 道强化加练，含 L3 从空白独立手写 `List<Note> 转 Map<Long, Note>`）；
+  3. ✅ 补齐刷题导向集合短板：已在 `demo3-se` 预置 `chapter_collection/CollectionAlgoBridgeDrillTest.java`（含 Part 0 两个 L1 示范 `ArrayDeque`/`PriorityQueue` + Part 1 五道渐进式 `// TODO` 刷题桥接强化题，**尚未手敲，为下一步第一优先级**）；
+  4. ✅ 已生成 Obsidian 精修笔记 `01-learn/01-Language/01-JavaSE/14-函数式编程Lambda与Stream.md`，并在 `demo3-se` 预置好 `chapter_stream/StreamL1GuidedTest.java`（排在集合刷题桥接之后）；另已更新 `00-INDEX-JavaSE.md`，集合笔记 `12`/`21`/`22`/`23` 已交由另一窗口多 Agent 撰写。
+- **当前脚手架档位**：**`🟢 真 L1 领航对照带敲 → 🔵 L2 梯度加练`**（重要交接提示：用户对集合工程场景已跑通但**刷题容器 API 与套路仍偏虚**，对未敲过的 `ArrayDeque`/`PriorityQueue`/Stream/`::`/`Collectors` **严禁跨级考纯盲敲**，先跑 L1 示范对照讲透，再逐关手敲并做 CleanCode Review！）
+- **🔥 切入 Gemini 开机「2 分钟无脑点火第 1 步」（海明威点火口）**：
   1. **2 分钟见绿条 + 1 分钟错题闪回**：
-     - 在 Windows 打开 IDEA 加载 `303-Java/010-SpringBoot/fufu-springboot-demo3-se`，打开 `src/test/java/com/fufu/fufuspringbootdemo3se/chapter_stream/StreamL1GuidedTest.java`，点击前 3 个对照测试方法（`demo1`、`demo2`、`demo3`）左边的绿三角跑出 3 个绿勾热手；
-     - 顺手抽查 `#S02`（1 句话口述：为什么上午在增强 `for` 循环里调 `linkedList.remove(s)` 会炸 `ConcurrentModificationException`？）；
-  2. **L1→L2 动手跑绿 Stream 实操三关（约 25–35 min）**：
-     - 补全 `StreamL1GuidedTest.java` 下半部分的 3 个 `// TODO`（① `filter + map + toList` 提长笔记标题；② `filter + distinct + toList` 清洗去重标签；③ `groupingBy + counting` 分组计数）；若用户感觉还不够熟，按上午模式再加 2~3 道 L2->L3 Stream 肌肉记忆巩固题（并按需补齐第 `21` 章集合工程选型笔记）；
-  3. **收官双杀（视下午剩余精力推进）**：
+     - 在 IDEA 打开 `303-Java/010-SpringBoot/fufu-springboot-demo3-se`，定位到 `src/test/java/com/fufu/fufuspringbootdemo3se/chapter_collection/CollectionAlgoBridgeDrillTest.java`，点击 Part 0 两个 L1 示范方法（`demo1_arrayDequeAsStackAndQueue`、`demo2_priorityQueueMinAndMaxHeap`）左边绿三角跑出 2 个绿勾，直观感受 `ArrayDeque` 栈/队列与 `PriorityQueue` 大小顶堆；
+     - 顺手抽查 `#S02`（1 句话口述：为什么在增强 `for` 循环里调 `linkedList.remove(s)` 会炸 `ConcurrentModificationException`？）；
+  2. **第一优先：刷绿集合刷题桥接 5 关（`CollectionAlgoBridgeDrillTest.java`，约 35–45 min）**：
+     - 按顺序手敲 `testLevel1` → `testLevel5` 的 5 个 `// TODO`：① `findIntersection`（`HashSet<Integer>` 去重交集）；② `findPairIndices`（`HashMap` 单遍回看 `indexByValue`）；③ `groupAnagrams`（`char[]` 排序键 + `computeIfAbsent` + `new ArrayList<>(map.values())`）；④ `isValidBrackets`（`ArrayDeque` 括号匹配）；⑤ `topKFrequentWords`（L3 空白方法壳：`HashMap` 计数 + `List.sort` 降频/升字典序 + `subList`，注意取消 `testLevel5` 断言注释并使用 `Integer.compare` 防溢出）；
+     - 跑绿后由教练做 CleanCode Review（检查命名、卫语句、`#S02` 避坑）。
+  3. **第二顺位：L1→L2 动手跑绿 Stream 实操三关（`StreamL1GuidedTest.java`，约 25–35 min）**：
+     - 先跑 `demo1`–`demo3` 3 个对照示范，再补全下半部分 3 个 `// TODO`（`extractLongChunkTitles`、`cleanAndDeduplicateTags`、`countChunksByTopicWithStream`）。
+  4. **收官双杀（视剩余精力推进）**：
      - ① 去 `303-Java/007-CS/001-dataStructure` 拿热乎的 `HashSet`/`HashMap` 秒杀算法首胜 `LC0217`（存在重复元素）+ `LC0001`（两数之和）；
      - ② 用 L1 给好完整 `import static` 架子，25 分钟轻松跑绿 `fufu-springboot-demo1` 的第 `03` 章 `@WebMvcTest` + `@MockitoBean` 切片测试（销号 `#S01`）。
 
@@ -49,7 +53,7 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **A** | `fufu-springboot-demo1` | `01` / `02` / `03` | 🟢 基础通过（待补切片测试） | 已含 `FufuBootDemo1Application`、`HelloController`、`InfoController`、`HelloService`、`EnterpriseProperties`、`application.yml` 与基础 `@SpringBootTest` |
 | **A** | `fufu-springboot-demo2` | `02` / `03` | 🟢 基础通过（待补切片测试） | 已含 `StudentProperties`（`record` + `@ConfigurationPropertiesScan`）、`ProfileController`、`application.yaml` 与基础测试 |
-| **W1 补基** | `fufu-springboot-demo3-se` | JavaSE 集合 / Stream | 🟡 工程强化中 | 独立 Maven 工程（Boot `4.2.0` + JDK `21`）：已建 `chapter_collection`（`collection`/`List`/`set`），下一步补齐 `Map` + `Stream` 面向 `TechBrain` 的业务场景强化练习 |
+| **W1 补基** | `fufu-springboot-demo3-se` | JavaSE 集合 / Stream | 🟡 集合刷题强化中 | 独立 Maven 工程（Boot `4.2.0` + JDK `21`）：已完成 `TechBrainCollectionPracticeTest` + `CollectionMuscleTrainingTest`；已预置 `CollectionAlgoBridgeDrillTest`（5 关待手敲）与 `StreamL1GuidedTest`（3 关待手敲） |
 | **A → B** | **`fufu-techbrain-backend`**<br>*(唯一演进主战骨架)* | `04` / `06` / `07` / `09` / `10` | ⬜ W2 Day1 启动 | **终结碎片 Demo**：围绕 `TechBrain` 核心业务表一路演进，串联 MySQL `3307` 事务、校验/全局异常、JWT+Redis 双令牌、缓存互斥锁、Lua 限流、异步 MDC 线程池与 SSE 流式网关，直通云服务器 Docker 上线 |
 | C | `fufu-greeting-spring-boot-starter` | `05` / `08` | ⬜ 面试期按需建 | 2 月开投后二刷源码期手写 Boot 4 现代 Starter 并本地 `mvn install` 验真 |
 
@@ -72,7 +76,8 @@
 
 - `2026-12-14 [基线初始化]`：接入 `06-LearningOS v1.0`——切换为单一演进工程 `fufu-techbrain-backend`、平日原地秒更本文件免搬运、新增通关必考「90 秒面试官夺命 2 连问」。
 - `2026-12-15 [🟢绿灯满血 · 工程导向校准]`：刷完黑马《集合进阶》上篇 `01–17` 并在 `demo3-se` 建好 `collection`/`List`/`set` 用例；明确砍掉下篇重复拆条、逐行源码与随机点名器玩具题，后续手写练习全部对齐 `TechBrain` 业务数据结构与 Hot 100 高频题。
-- `2026-12-16 上午 [🟢绿灯满血 · 真 L1 阶梯加练生效]`：完成集合 7 道实战方法手敲（含 L3 从零手写方法签名与 `List 转 Map`），耗时约 1.5h 踩实基础并捕捉 `#S02` 真实错题；中午落盘 `14-函数式编程Lambda与Stream.md` 与 `StreamL1GuidedTest.java`，无缝交接下午 Windows 端继续。
+- `2026-12-16 上午 [🟢绿灯满血 · 真 L1 阶梯加练生效]`：完成集合 7 道实战方法手敲（含 L3 从零手写方法签名与 `List 转 Map`），耗时约 1.5h 踩实基础并捕捉 `#S02` 真实错题；中午落盘 `14-函数式编程Lambda与Stream.md` 与 `StreamL1GuidedTest.java`。
+- `2026-12-16 下午 [🟢绿灯满血 · 集合刷题桥接补齐]`：用户反馈业务集合写通但刷题导向的容器用法仍偏虚，新增 `CollectionAlgoBridgeDrillTest.java`（含 `ArrayDeque`/`PriorityQueue` L1 示范 + 5 道 Hot 100 高频桥接题）作为优先强化关；同步完成 `00-INDEX-JavaSE.md` 索引更新并派发集合笔记建档指令，现同步进度交接至 Gemini 伴学。
 
 ---
 
