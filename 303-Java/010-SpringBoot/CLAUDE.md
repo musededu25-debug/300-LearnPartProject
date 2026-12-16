@@ -29,7 +29,8 @@
 ├── GEMINI-COACH.md                  # 伴学教练唯一指令源
 ├── pom.xml                          # 聚合父工程（spring-boot-starter-parent:4.1.3）
 ├── fufu-springboot-demo1/           # 01/02/03 章：快速入门、配置对照与测试
-└── fufu-springboot-demo2/           # 02/03 章：YAML + record 绑定与多环境
+├── fufu-springboot-demo2/           # 02/03 章：YAML + record 绑定与多环境
+└── fufu-springboot-demo3-se/        # W1 JavaSE 工程强化沙盒：集合 / Lambda / Stream 场景演练（独立 POM 4.2.0）
 ```
 
 - **Maven 子模块 vs 包分层**：按独立依赖组合新建 Maven 子模块（坐标 `com.fufu:fufu-springboot-<名>`，在父 `pom.xml` `<modules>` 登记）；同一应用内部按 `controller` / `service` / `mapper` / `pojo` / `config` / `exception` 分包，用到再建。
