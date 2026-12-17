@@ -73,5 +73,6 @@
 | 创建 / 修改 `.canvas` 白板与流程图 | `json-canvas` | 节点与连线 JSON 规范 |
 | 从外部网页提取干净 Markdown 进笔记 | `defuddle` | `npx -y defuddle parse <url> --md`，勿手抄网页 |
 | 命令行调用 Obsidian 客户端能力 | `obsidian-cli` | 未启用 CLI 时不阻塞，直接走文件系统路径读写 |
+| 双仓 Git 提交、噪音还原、密钥/公网 IP 拦截与推送 | `git-sync` | 内置 `git_preflight.py` 预检拦截敏感凭据与草稿，按模块拆单原子提交（随 Git 双端同步） |
 | 审核 / 优化双仓架构、规范减负与模板升级 | `system-gc` | 自动运行 `--doctor` 体检，强制执行「一进一出」防规则膨胀（随 Git 双端同步） |
 | 检索扩展新技能 | `find-skills` | 需要新能力时检索可用技能 |
