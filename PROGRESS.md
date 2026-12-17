@@ -6,16 +6,16 @@
 
 ## 1. 🔥 下次开机「2 分钟无脑点火步」与本周当前主线
 
-- **当前冲刺坐标**：`W1（12.15–12.21）地基补齐与手感唤醒 · JavaSE 集合收尾 -> Stream 两段式破冰 -> Boot 03 切片测试 -> MySQL 进阶`
-- **上次已完成快照**：集合进阶挑食视频 + `TechBrainCollectionPracticeTest`（3 关）+ `CollectionMuscleTrainingTest`（4 关）全绿；`CollectionAlgoBridgeDrillTest` 已敲通第 1~4 关（`HashSet` 交集、`HashMap` 单遍回看、`computeIfAbsent` 分组、`ArrayDeque` 括号栈，仅剩第 5 关）；黑马 Stream 视频已看完并在 `chapter_stream/Demo1.java` + `TestDemo.java` 亲手跑通 `.stream().filter().collect(Collectors.toList())` 与两参 `Collectors.toMap(k, v)`（基础破冰完成），Obsidian `14-函数式编程Lambda与Stream.md` 已就位。
-- **⚡ 开机第 1 步（2 分钟见绿条点火）**：
-  1. **收尾集合桥接第 5 关 + 1 分钟 `#S02` 闪回**：在 IDEA 打开 `303-Java/010-SpringBoot/fufu-springboot-demo3-se` 的 `chapter_collection/CollectionAlgoBridgeDrillTest.java`，教练先花 1 分钟白话讲透 `Comparator` 正负数规则，再手敲完成 `topKFrequentWords`（`HashMap` 计数 + `List.sort` 用 `Integer.compare` 防溢出 + `subList`）并取消 `testLevel5` 注释跑绿；口述复述 `#S02`（fail-fast 检票员机制 + `removeIf` / 正向装新集合）。
-  2. **Stream 两段式进阶（承接昨晚 `Demo1.java` 破冰，严格阶段 A → 阶段 B）**：
-     - **阶段 A（纯基本功补齐剩余单点）**：昨晚已敲通 `filter` / `Collectors.toList()` / 两参 `toMap`，先用极简 `List<Integer>` / `List<String>` 逐个敲熟尚未动手的 4 个单点 API：`map`、`distinct`、JDK 21 `.toList()`、三参防重键 `Collectors.toMap(k, v, (o, n) -> n)` 与 `Collectors.groupingBy`；
-     - **阶段 B（复合业务场景关）**：再打开 `chapter_stream/StreamL1GuidedTest.java` 跑绿 3 个示范并补全 3 个业务 `// TODO`。
-  3. **收官双杀（视当日红/黄/绿灯精力推进）**：
-     - 去 `303-Java/007-CS/001-dataStructure` 拿热乎的 `HashSet`/`HashMap`/`ArrayDeque` 秒杀算法首胜 `LC0217`（存在重复元素）+ `LC0001`（两数之和）（余力可顺手收 `LC0049`/`LC0020`）；
-     - 由教练给好完整 `import static` L1 骨架，25 分钟跑绿 `fufu-springboot-demo1` 的第 `03` 章 `@WebMvcTest` + `@MockitoBean` 切片测试（冲击 `#S01`），随后领 **MySQL 进阶（JOIN / 事务 / 索引）精选视频挑食单**。
+- **当前冲刺坐标**：`W1 双线并行（12.17 起）—— 🌅 上午：下周计算机网络期末考 Track A 速通（39/57 讲） ｜ ☀️ 下午/晚上：JavaSE 集合收尾 -> Stream 两段式 -> Boot 03 切片测试`
+- **⚡ 双线点火步（按时段无缝切轨）**：
+  - **【A 线 · 计算机网络期末速通（参照 `08-ComputerNetworks/95-学习指南` Track A 裁剪轨）】**：
+    1. **第 1 站（核心逻辑已破冰 · 待考前刷题验算 ~10%）**：已吃透流水线 `(N+M-1)L/R` 与五层套壳概念，战略跳过第 1–6 讲长概述（待顺手验算 `01` 章必做题 1、2）。
+    2. **第 2 站（当前进行中 · 应用层仅考 DNS ~8%）**：**第 15 讲（DNS工作原理）已看完并做完 3 道母题测验**（暴露多级子域 4 次上限与全递归 1 条陷阱，已记 `#C01`）→ 当前正看 **第 16 讲（DNS记录和报文）**（看完即收官应用层，直奔第 3 站 `21` 章传输层！）。
+    3. **后续黄金顺序**：`21 + 22` 传输层（第 25–34、35 后半讲，卷面 ~35% 头号大题区）→ `31 + 32` 网络层（第 36–47 讲，~30%）→ `41` 数据链路层（第 48–53、55 讲）→ `42` 物理层（第 7 后半–10 讲）→ `98-习题精解` 10 大定量计算总检。
+  - **【B 线 · 下午/晚上 Java 主线（`fufu-springboot-demo3-se` & `demo1`）】**：
+    1. **集合桥接第 5 关收尾**：在 `CollectionAlgoBridgeDrillTest.java`（第 265 行）手敲完成 `topKFrequentWords`（`HashMap` 计数 + `Integer.compare(c2, c1)` 降序 / `w1.compareTo(w2)` 升序 + `subList`），取消 `testLevel5` 注释跑绿。
+    2. **Stream 两段式进阶**：阶段 A 用极简列表敲熟剩余 4 个单点 API（`map`、`distinct`、JDK 21 `.toList()`、三参防重键 `toMap` & `groupingBy`）→ 阶段 B 补全 `chapter_stream/StreamL1GuidedTest.java`。
+    3. **后续收官**：`001-dataStructure` 秒杀 `LC0217` + `LC0001` → L1 带敲跑绿 `fufu-springboot-demo1` 第 `03` 章 `@WebMvcTest` + `@MockitoBean` 切片测试 → 领 MySQL 进阶挑食单。
 
 ---
 
@@ -23,8 +23,9 @@
 
 | 编号 | 科目 | 暴露的卡点 / 坏味道 | 抽查考核方式（AI 只发中文意图/场景，严禁贴答案代码！） | 进度 |
 | :---: | :---: | :--- | :--- | :---: |
+| **#C01** | `[CN]` | ① 四段式域名如 `www.abc.xyz.com` 最坏迭代次数漏数子域（`根 → .com → xyz.com → abc.xyz.com` 共 **4 次**，误选 3 次）；② 题干限定“所有服务器全程递归”时惯性答本地 DNS 发“多条”（全递归只给根发 **1 条**） | 给出不同级数域名与递归/迭代限定词，口答本地 DNS 外发次数 | 🔴 `0/2` |
 | **#S01** | `[SPRING]` | Boot 4 切片测试拆包（`spring-boot-starter-webmvc-test`）与 `@MockitoBean` 替换旧 `@MockBean` 尚未实机落位 | L1 带敲跑通后，次日抽查口述 `@WebMvcTest` 与 `@SpringBootTest` 区别及 Boot 4 注解变化 | 🔴 `0/2` |
-| **#S02** | `[JAVASE]` | ① 增强 `for` 循环内直接调 `linkedList.remove(s)` 抛 `ConcurrentModificationException`；② 访问 `record` 属性漏写 `()` | 给出列表条件过滤场景，要求口述 fail-fast 原因并写出 `removeIf` 或正向装新集合的安全写法 | 🔴 `0/2` |
+| **#S02** | `[JAVASE]` | 增强 `for` 循环内直接调 `list.remove(x)` 抛 `ConcurrentModificationException` 原因不清，且未写出具体 `list.removeIf(...)` 代码（注：`record` 属性带 `()` 已于 12-17 答对销项） | 下午/晚上 Java 时段抽查：口述 fail-fast 检票员对账原理并手敲一行 `removeIf` 条件删除代码 | 🔴 `0/2` |
 
 <details>
 <summary>⏸️ W4 上云期再激活抽查的 Linux 终端薄弱点（点击展开，W1–W3 暂免抽查）</summary>
@@ -43,4 +44,6 @@
 
 | 科目 | 目标 Obsidian 笔记文件（或索引） | 学习中暴露的真实痛点 / 待打补丁内容 | 状态 |
 | :---: | :--- | :--- | :---: |
-| `[JAVASE]` | `01-learn/01-Language/01-JavaSE/14-函数式编程Lambda与Stream.md` | 结合昨晚 `Demo1.java` 实操与明日练习检验：① 笔记是否已有「极简 `List<String>` 单点 API 铺垫 → 业务对象链式流」平滑阶梯；② 是否醒目对比了黑马老写法（两参 `Collectors.toMap(k, v)` 遇重键炸 `IllegalStateException`、`.collect(Collectors.toList())`）与 JDK 21 现代防崩写法 | ⏳ 待明日实操采样 |
+| `[CN]` | `01-learn/04-CS/08-ComputerNetworks/01-计算机网络全景分层体系与时延性能指标.md` | ① **第一节「多分组流水线总耗时推导」缺零基础防误区推导**：初学者极易误以为“1 个包走 $M$ 段是 $M(L/R)$，那 $N$ 个包就是乘法 $N \cdot M(L/R)$”，搞不懂为何是加法及 `-1` 怎么来的。需补入「按秒推进的 4 包×3 段链路时间格子表」+「盯死最后一个包（第 $N$ 包）：它在源主机排队等前 $N-1$ 个包发完（耗时 $N-1$），再独自走完 $M$ 段路（耗时 $M$），合计 $(N-1)+M = N+M-1$」的顿悟视角，并对比“等第 1 个包到终点才发第 2 个”为什么才是 $N \cdot M$。<br>② **第二节「五层体系与 PDU 名称」缺零基础具象画面**：初学者懂 `0101` 比特流，但对「帧、分组/数据报、报文段、报文」一头雾水。需在表格前补入前置白话铺垫：为什么物理层连绵不断的 `0101` 必须靠链路层加定界头和校验尾框成**帧（Frame，像电影胶片一帧一帧定界）**，并用同一句 `"Hello"` 逐层套信封拆解这 5 个名词只是**同一个包裹在不同楼层穿不同外套时的称呼**。 | 📌 已采样待反哺 |
+| `[CN]` | `01-learn/04-CS/08-ComputerNetworks/11-应用层通信原理与DNS域名解析全链路.md` | **第二节「本地域名服务器 Local DNS」名字极易误导学过编程的初学者**：程序员习惯把“本地（Local / localhost）”当成“跑在自己电脑上的程序”，加上课件例题写 `主机 m.xyz.com → 本地 DNS dns.xyz.com`，易误以为自己电脑里装了 `dns.xyz.com` 服务器。需补入防误解大白话：① 这里的“本地”指**你所在片区/校园网机房/本地运营商机房里的公用跑腿代理服务器**（物理上是远处的另一台独立服务器，绝不在你笔记本里！）；② 解释为何主机里通过 DHCP 填的是本地 DNS 的**纯数字 IP**（如 `223.5.5.5`）而非域名（防先有鸡还是先有蛋死锁），并对比运营商默认 DNS 与阿里/114/Cloudflare 公共 DNS 在缓存命中率、防劫持与 CDN 就近调度上的区别。 | 📌 已采样待反哺 |
+| `[JAVASE]` | `01-learn/01-Language/01-JavaSE/14-函数式编程Lambda与Optional.md` & `24-Stream流式处理与Collectors实战.md` | 结合 `Demo1.java` 与下午/晚上 Stream 实操检验：① 笔记是否已有「极简 `List<String>` 单点 API 铺垫 → 业务对象链式流」平滑阶梯；② 是否醒目对比了黑马老写法（两参 `Collectors.toMap(k, v)` 遇重键炸 `IllegalStateException`、`.collect(Collectors.toList())`）与 JDK 21 现代防崩写法 | ⏳ 待下午/晚上实操采样 |
