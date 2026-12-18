@@ -6,15 +6,14 @@
 
 ## 1. 🔥 下次开机「2 分钟无脑点火步」与本周当前主线
 
-- **当前冲刺坐标**：`W1 双线并行（12.18 下午 15:00 启动）—— ☀️ 下午（主攻）：JavaSE 集合收尾 + Stream 两段式完结 ｜ 🌙 晚上（切轨）：计算机网络第 3 站 传输层上篇破冰`
-- **⚡ 12.18 下午 15:00 无脑点火步（先 Java 收官 → 再计网开新章）**：
-  - **【时段一 · 下午 15:00–17:30｜JavaSE 集合 + Stream 完结（`fufu-springboot-demo3-se`）】**：
-    1. **2 分钟热身 + 抽查 `#S02`**：打开 `CollectionAlgoBridgeDrillTest.java`（第 265 行），先口述 fail-fast 原理并手敲一行 `removeIf`，随后手敲完成第 5 关 `topKFrequentWords`（`HashMap` 计数 + `Integer.compare(c2, c1)` 降序 / `w1.compareTo(w2)` 升序 + `subList`），取消 `testLevel5` 注释跑绿 → **集合模块正式结课**。
-    2. **Stream 两段式完结**：阶段 A 用极简列表敲熟剩余 4 个单点 API（`map`、`distinct`、JDK 21 `.toList()`、三参防重键 `toMap` & `groupingBy` / `::`）→ 阶段 B 补全 `chapter_stream/StreamL1GuidedTest.java` 跑绿 → **Stream 模块完结**，顺手采样反哺 `14` & `24` 两篇笔记。
-  - **【时段二 · 晚上 19:00–21:30｜计网 Track A 第 3 站：传输层上篇（`21-UDP协议与TCP连接管理状态机.md`）】**：
-    1. **2 分钟错题复检（`#C01/#C02`）**：跨对话抽查 DNS 全递归/多级迭代次数、指路包 Answer 区条数与访问网页总 RTT 构成。
-    2. **传输层上篇破冰（~15% 卷面分，Track A 只看一至四节 + 第六节母题，跳过 Tomcat/SSH 生产节）**：教练先 5 分钟白话破冰（端口复用分用、UDP 反码检验和、TCP 序号与连接状态机）→ 倍速听 **第 25–26 讲（UDP）** + **第 30 讲（TCP 概述）**，精力充沛则顺势拿下 **第 34 讲（TCP 三次握手/四次挥手）**。
-  - **【后续队列（12.19 起）】**：计网 `22` 传输层下篇（可靠传输与拥塞控制）→ `31 + 32` 网络层 → `41` 数据链路层 → `42` 物理层 → `98-习题精解`；Java 线进 `001-dataStructure` 秒杀 `LC0217` + `LC0001` → `demo1` 第 `03` 章 `@WebMvcTest` + `@MockitoBean` 切片测试。
+- **当前冲刺坐标**：`W1 弹性双线（12.19–12.20 外出活动碎片期：手机倍速攻克计网传输层视频 ｜ 回桌即续：JavaSE 14→21→24 靶场接力）`
+- **🎧 12.19–12.20 外出空闲「计网传输层手机挑食单」（无草稿纸模式 · 只建画面不死磕手算例题）**：
+  - **第一梯队（必听 · 对应 `21` 章传输层上篇，约 15% 卷面分，画面感强最适合外出听）**：按 **`第 25 讲（传输层概述）→ 第 26 讲（UDP）→ 第 30 讲（TCP 概述）→ 第 34 讲（TCP 三次握手/四次挥手）`** 顺序 `1.5x` 倍速听完（先跳过中间偏推导的 `27–29`）。
+  - **第二梯队（时间充裕顺延 · 对应 `22` 章传输层下篇，约 20% 卷面分）**：听 **`第 27–29 讲（停止等待/GBN/SR 滑动窗口）`** + **`第 31–33 讲（TCP 可靠传输、流量控制 rwnd、拥塞控制 cwnd 慢启动/快重传）`**。（注：**第 35 讲前半 QUIC 直接跳过**；第 35 讲后半例题留回书桌拿草稿纸手算！）
+- **⚡ 下次回到电脑前「2 分钟无脑点火步」（哪怕只有 25min 红灯档也能无缝接上！）**：
+  1. **JavaSE 零摩擦点火（5 分钟拿绿条）**：直接打开 IDE 里已建好的 `Chapter14FunctionalAndMethodRefDrillTest.java`（第 49–100 行），按住 `Ctrl` 点一眼 `Predicate` 源码，填完 `drill1`（2 行函数式接口）+ `drill2`（4 个 `::` 方法引用）跑出绿条 → 读通 `14` 章第 3 节 `Optional` → 回 `NoteBridgeBasicApiDrillTest.java`（3 个 1 行单点 API）+ `CollectionAlgoBridgeDrillTest.java` 第 5 关收尾 `21` 章 → 进 `24` 章 Stream！
+  2. **计网回桌手算验收**：复检 `#C01/#C02`，并在草稿纸手算验收外出听完的传输层母题（UDP 16 位反码回卷检验和、TCP `SYN/FIN` 序号推算、`cwnd` 折线）。
+  3. **后续队列**：计网 `31 + 32` 网络层 → `41` 数据链路层 → `42` 物理层；Java 线进 `001-dataStructure` 秒杀 `LC0217` + `LC0001` → `demo1` Boot 4 第 `03` 章切片测试 → MySQL 进阶。
 
 ---
 
@@ -44,4 +43,5 @@
 
 | 科目 | 目标 Obsidian 笔记文件（或索引） | 学习中暴露的真实痛点 / 待打补丁内容 | 状态 |
 | :---: | :--- | :--- | :---: |
-| `[JAVASE]` | `01-learn/01-Language/01-JavaSE/14-函数式编程Lambda与Optional.md` & `24-Stream流式处理与Collectors实战.md` | 结合 `Demo1.java` 与 12.18 下午 Stream 实操检验：① 笔记是否已有「极简 `List<String>` 单点 API 铺垫 → 业务对象链式流」平滑阶梯；② 是否醒目对比了黑马老写法（两参 `Collectors.toMap(k, v)` 遇重键炸 `IllegalStateException`、`.collect(Collectors.toList())`）与 JDK 21 现代防崩写法 | ⏳ 待 12.18 下午实操采样 |
+| `[JAVASE]` | `01-learn/01-Language/01-JavaSE/00-INDEX-JavaSE.md`（预留 `03` 与 `41` 章建档需求） | 用户定制建档备忘（**保留勿删**，开新窗走 `06-NOTE-DISPATCH.md` 时消费）：① `41-现代Java语言特性演进.md`（或独立拆出 `record` 专章）必须以「传统 `class` POJO vs Lombok `@Data` vs `record`」1:1 对照起步，讲透全参头、紧凑构造器、内嵌 `static` 工厂写法及 Entity vs DTO 选型；② `03-常用核心类` 必收 `java.util.Objects`（`requireNonNull`/`equals`/`nonNull`）判空选型指南 | 📌 长期备忘（保留） |
+| `[JAVASE]` | `01-learn/01-Language/01-JavaSE/24-Stream流式处理与Collectors实战.md` | 结合 `Demo1.java` 与后续 Stream 实操检验（**保留勿删**）：① 单点极简 `List<String>` 算子铺垫 → 业务对象链式流；② 黑马老写法（两参 `toMap` 遇重键炸异常、`Collectors.toList()`）vs JDK 21 `.toList()` 与三参防崩 `toMap` 对照 | ⏳ 待回桌实操采样（保留） |
