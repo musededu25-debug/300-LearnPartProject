@@ -12,7 +12,7 @@
 | **全局进度与反哺台账** | `PROGRESS.md`（仓库根目录唯一） | 实时点火步、活跃错题销号计数、待反哺笔记问题池（SSOT） |
 | **全局伴学教练总入口** | `COACH.md`（仓库根目录唯一） | 自适应 `L1→L4` 施教、实时记进度与一键生成改笔记指令 |
 | **主战全栈项目** | `306-Projects/techbrain/` | W2 起启动的唯一演进主战项目（`backend/`、`frontend/`、`deploy/`），与本目录基础练习 `demo1~3` 物理隔离 |
-| **Obsidian 主题笔记** | `01-learn/02-Framework/03-SpringBoot/00-INDEX-SpringBoot.md` | 完整 `01–10` 章 + `95-学习指南` / `96-全景串联` / `97-练习路线` / `98-附录` / `99-速查表` |
+| **Obsidian 主题笔记** | `01-learn/02-Framework/03-SpringBoot/00-INDEX-SpringBoot.md` | 十位弹性号段 `01–03` 基础 / `11–15` 企业实战 / `31–32` 源码原理 + `95-学习指南` / `96-全景串联` / `99-速查表` |
 | **编码规范红线** | `01-learn/04-CS/07-CleanCode/99-速查表-CleanCode.md` | 命名、卫语句、构造器注入、空安全、中文 Why 注释唯一真理源 |
 
 - **关联上游笔记**：`01-learn/02-Framework/01-Spring/00-INDEX-Spring.md`、`02-SpringMVC/00-INDEX-SpringMVC.md`、`08-MyBatis/00-INDEX-MyBatis.md`、`05-Tools/05-JUnit/00-INDEX-JUnit.md`
