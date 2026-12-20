@@ -11,7 +11,7 @@ description: Execute safe, atomic dual-repo (code repo + Obsidian vault) Git pre
 
 ## Step 1：一键运行双仓预检脚本（替代多轮零散命令）
 
-先按当前系统调用随仓库同步的零依赖预检脚本（自动识别 Win `python` / Mac `python3` 与双仓默认路径）：
+先按当前系统**黑盒直接运行**随仓库同步的零依赖预检脚本（自动识别 Win `python` / Mac `python3` 与双仓默认路径；**严禁 `read_file` 分析 `git_preflight.py` 或 `qa_obsidian.py` 脚本源码**，直接消费终端结构化输出即可）：
 
 ```bash
 python .agents/skills/git-sync/scripts/git_preflight.py
