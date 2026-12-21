@@ -82,3 +82,6 @@ Review/
 .vscode/
 
 .claude/
+
+# 独立 Git 管理的高校课设子仓（与主仓历史物理隔离）
+306-Projects/course-design/
