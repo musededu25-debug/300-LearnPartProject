@@ -27,8 +27,8 @@
 
 | 编号 | 科目 | 暴露的卡点 / 坏味道 | 抽查考核方式（AI 只发中文意图/场景，严禁贴答案代码！） | 进度 |
 | :---: | :---: | :--- | :--- | :---: |
-| **#C01** | `[CN]` | ① 多级域名迭代次数（注：`www.cs.ustc.edu.cn` 5 次当堂复仇已对，待跨对话复检）；② 题干限定“所有服务器全程递归”时本地 DNS 只给根发 **1 条**（非多条） | 给出不同级数域名与递归/迭代限定词，口答本地 DNS 外发次数 | 🔴 `0/2` |
-| **#C02** | `[CN]` | ① DNS 中间迭代指路回包里 **回答区 Answer 为 `0` 条**（`NS` 和胶水 `A` 装在权威区与附加区）；② 访问网页总耗时漏算建连后的 **HTTP 请求响应 `1 RTT`**（TCP 握手 `1 RTT` + 拿网页 `1 RTT` = `2 RTT`） | 口答迭代指路包 4 个区记录条数，及“DNS + TCP + HTTP”总 RTT 构成 | 🔴 `0/2` |
+| **#C01** | `[CN]` | 多级域名迭代次数多算 1 次（`mail.ai.tsinghua.edu.cn` 5 段域名误答 6 次：最左段是主机名非服务器，**最多外发次数 = `.` 分隔总段数**；注：全递归发 `1` 条已答对） | 给出不同级数域名与递归/迭代限定词，口答本地 DNS 外发次数 | 🔴 `0/2` |
+| **#C02** | `[CN]` | ① 迭代指路包 Answer 区 `0` 条已记住，但忘名 **权威区（放 `NS`）+ 附加区（放胶水 `A`）**；② 拿到 IP 后访问网页的 `2 RTT` 误答成“查域名 1 + 网页 1”，漏了 **TCP 握手建连 `1 RTT`**（应为 TCP 握手 `1 RTT` + HTTP 响应 `1 RTT`） | 口答迭代指路包 4 区名称及“DNS + TCP 握手 + HTTP”总 RTT 构成 | 🔴 `0/2` |
 | **#S01** | `[SPRING]` | Boot 4 切片测试拆包（`spring-boot-starter-webmvc-test`）与 `@MockitoBean` 替换旧 `@MockBean` 尚未实机落位 | L1 带敲跑通后，次日抽查口述 `@WebMvcTest` 与 `@SpringBootTest` 区别及 Boot 4 注解变化 | 🔴 `0/2` |
 | **#S02** | `[JAVASE]` | 增强 `for` 循环内直接调 `list.remove(x)` 抛 `ConcurrentModificationException` 原因不清，且未写出具体 `list.removeIf(...)` 代码（注：`record` 属性带 `()` 已于 12-17 答对销项） | 下午/晚上 Java 时段抽查：口述 fail-fast 检票员对账原理并手敲一行 `removeIf` 条件删除代码 | 🔴 `0/2` |
 
@@ -49,5 +49,6 @@
 
 | 科目 | 目标 Obsidian 笔记文件（或索引） | 学习中暴露的真实痛点 / 待打补丁内容 | 状态 |
 | :---: | :--- | :--- | :---: |
+| `[CN]` | `01-learn/04-CS/08-ComputerNetworks/21-UDP协议与TCP连接管理状态机.md` | 12-21 上午开启学习（首轮聚焦一至四节期末主干，跳过第 5 节 Tomcat 工程排障；待流转 `status: 学习中` → 学完母题流转 `待复习` 并采集学习卡点） | 🔄 学习中 |
 | `[JAVASE]` | `01-learn/01-Language/01-JavaSE/00-INDEX-JavaSE.md`（预留 `03` 与 `41` 章建档需求） | 用户定制建档备忘（**保留勿删**，开新窗走 `06-NOTE-DISPATCH.md` 时消费）：① `41-现代Java语言特性演进.md`（或独立拆出 `record` 专章）必须以「传统 `class` POJO vs Lombok `@Data` vs `record`」1:1 对照起步，讲透全参头、紧凑构造器、内嵌 `static` 工厂写法及 Entity vs DTO 选型；② `03-常用核心类` 必收 `java.util.Objects`（`requireNonNull`/`equals`/`nonNull`）判空选型指南 | 📌 长期备忘（保留） |
 | `[JAVASE]` | `01-learn/01-Language/01-JavaSE/24-Stream流式处理与Collectors实战.md` | 结合 `Demo1.java` 与后续 Stream 实操检验（**保留勿删**）：① 单点极简 `List<String>` 算子铺垫 → 业务对象链式流；② 黑马老写法（两参 `toMap` 遇重键炸异常、`Collectors.toList()`）vs JDK 21 `.toList()` 与三参防崩 `toMap` 对照 | ⏳ 待回桌实操采样（保留） |
