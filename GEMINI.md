@@ -35,9 +35,9 @@
 - **交流与施教**：全程中文交流与中文注释；先讲「为什么」再讲「怎么写」；练习与项目核心后端代码不代写答案，按 `07-SkillRadar.md` 匹配 `L1`（极简基本功单点带敲 → 复合场景）→ `L2`（给导包架子填 `TODO`）→ `L3`（查表独立写）→ `L4`（90 秒一面追问）。
 - **通用环境与凭据安全**：本机装有 JDK 21/25/27，新工程统一按 **JDK 21** 编译；Maven 3.10；远端 MySQL 经本机 **`127.0.0.1:3307`** 转发（不是 3306）。**一切数据库密码、云服务器 IP、密钥与 API Key 只放本地 `application-local.yml` / `jdbc.properties` / `.env`（根 `.gitignore` 已屏蔽），仓库仅允许提交 `*.example`**。
 - **Git 提交契约**：格式 `<type>(<scope>): <动词开头≤50字中文摘要>`（`type`: `feat/fix/refactor/test/docs/build/chore`；`scope`: `techbrain/springboot/ds/mysql/linux/spring/repo`）；一次提交只做一件事，先 `git status` 按模块精准暂存（严禁裸跑 `git add -A` 混入凭据或构建产物）；伴学对话收工无需 AI 执行 `git commit/push`。
-- **Java 编码红线（薄指针，SSOT 见知识库 `01-learn/04-CS/07-CleanCode/99-速查表-CleanCode.md`）**：
-  - **命名**：见名知意，集合复数、Map 用 `valueByKey`、布尔正向 `is/has/can`（POJO 字段不加 `is`），禁魔法值与数字后缀；
-  - **注释**：代码自解释 What/How，中文注释只写 **Why / 业务约束 / 踩坑警示 / 对外契约 Javadoc**，禁复述语法的废话注释与注释死代码；
+- **Java 编码与注释红线（薄指针，SSOT 见知识库 `01-learn/04-CS/07-CleanCode/99-速查表-CleanCode.md` 与 `03-注释规范与自文档化代码.md`）**：
+  - **命名**：见名知意，集合复数、Map 用 `valueByKey`、布尔正向 `is/has/can`（POJO 字段不加 `is`），禁魔法值与数字后缀；测试方法统一 `动作_when场景_预期结果` + AAA 分段；
+  - **注释时机与四模板**：**编写代码时或写完提交前必检并补齐中文注释**——代码自解释 What/How，中文注释只写 **Why（意图/权衡/顺序依赖）**、**契约 Javadoc**（公共类/Service/工具类首句摘要 + `<p>` 约束 + 固定顺序 `@param → @return → @throws`；`record` 用顶层 `@param` 标字段语义/单位/约束；简单 Getter 与未变契约的 `@Override` 豁免）、**高危警示**（`// WARNING:` 标注并发/`ThreadLocal`/代理/阻塞风险）及**带人带期 TODO**（`// TODO(人, YYYY-MM-DD): ...`）；严禁复述语法废话、空壳 `@author`、`// ====` 位置分割线与注释死代码；
   - **函数与异常**：单一职责 + 卫语句早返回（嵌套 `≤ 3` 层），`3+` 参数用 `record` 封装；不吞异常、空集合返 `List.of()`、单值可空返 `Optional`、`ThreadLocal` 必在 `afterCompletion`/`finally` 清理；业务类统一 `private final` 构造器注入，禁 `System.out.println`。
 
 ---
