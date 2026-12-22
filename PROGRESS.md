@@ -31,8 +31,8 @@
 
 | 编号 | 科目 | 暴露的卡点 / 坏味道 | 抽查考核方式（AI 只发中文意图/场景，严禁贴答案代码！） | 进度 |
 | :---: | :---: | :--- | :--- | :---: |
-| **#C01** | `[CN]` | 多级域名迭代次数多算 1 次（`mail.ai.tsinghua.edu.cn` 5 段域名误答 6 次：最左段是主机名非服务器，**最多外发次数 = `.` 分隔总段数**；注：全递归发 `1` 条已答对） | 给出不同级数域名与递归/迭代限定词，口答本地 DNS 外发次数 | 🔴 `0/2` |
-| **#C02** | `[CN]` | ① 迭代指路包 Answer 区 `0` 条已记住，但忘名 **权威区（放 `NS`）+ 附加区（放胶水 `A`）**；② 拿到 IP 后访问网页的 `2 RTT` 误答成“查域名 1 + 网页 1”，漏了 **TCP 握手建连 `1 RTT`**（应为 TCP 握手 `1 RTT` + HTTP 响应 `1 RTT`） | 口答迭代指路包 4 区名称及“DNS + TCP 握手 + HTTP”总 RTT 构成 | 🔴 `0/2` |
+| **#C01** | `[CN]` | 多级域名迭代次数多算 1 次（`mail.ai.tsinghua.edu.cn` 5 段域名误答 6 次：最左段是主机名非服务器，**最多外发次数 = `.` 分隔总段数**；注：全递归发 `1` 条已答对） | 给出不同级数域名与递归/迭代限定词，口答本地 DNS 外发次数 | 🟡 `1/2` |
+| **#C02** | `[CN]` | ① 迭代指路包 4 区名与 Answer=`0`/权威=`NS` 已对，但**附加区具体放“胶水 `A` 记录（下级 NS 的 IP）”**仍模糊；② 算总 RTT 时漏乘迭代次数（4 次迭代应为 `4 RTT`），且拿到 IP 后**再次漏掉 TCP 三次握手建连 `1 RTT`**（网页段应为 TCP 握手 `1 RTT` + HTTP 请求响应 `1 RTT` = `2 RTT`） | 口答迭代指路包附加区记录类型，及“N 次 DNS 迭代 + TCP 握手 + HTTP”总 RTT 构成 | 🔴 `0/2` |
 | **#S01** | `[SPRING]` | Boot 4 切片测试拆包（`spring-boot-starter-webmvc-test`）与 `@MockitoBean` 替换旧 `@MockBean` 尚未实机落位 | L1 带敲跑通后，次日抽查口述 `@WebMvcTest` 与 `@SpringBootTest` 区别及 Boot 4 注解变化 | 🔴 `0/2` |
 | **#S02** | `[JAVASE]` | 增强 `for` 循环内直接调 `list.remove(x)` 抛 `ConcurrentModificationException` 原因不清，且未写出具体 `list.removeIf(...)` 代码（注：`record` 属性带 `()` 已于 12-17 答对销项） | 下午/晚上 Java 时段抽查：口述 fail-fast 检票员对账原理并手敲一行 `removeIf` 条件删除代码 | 🔴 `0/2` |
 
@@ -53,6 +53,124 @@
 
 | 科目 | 目标 Obsidian 笔记文件（或索引） | 学习中暴露的真实痛点 / 待打补丁内容 | 状态 |
 | :---: | :--- | :--- | :---: |
-| `[CN]` | `01-learn/04-CS/08-ComputerNetworks/21-UDP协议与TCP连接管理状态机.md` | 12-22 第 1–2 节补丁已落盘且状态同步为学习中；待学完第 3–4 节与母题后二次采集并流转待复习 | 🔄 学习中 |
+| `[CN]` | `01-learn/04-CS/08-ComputerNetworks/21-UDP协议与TCP连接管理状态机.md` | ① 第 1–2 节已落盘（`status: 学习中`）；② **第 3 节 `20B` 首部全套反哺（必补下方暂存的 2 张 SVG 源码 + 单包套表实例 + 5 大追问破障桥 + 二进制秒算尺）**：a) 嵌入**图 1「5 层抽屉柜（`5 × 4B = 20B`）首部比例 SVG」** + 单包 5 层具象填表实例；b) 嵌入**图 2「数据偏移一刀切开变长面单与业务正文 SVG」**，破除“数据偏移=拆包拼包序号”误区（跨包拼装靠 `seq`，勿混明日 IP 片偏移；因扩展层 `0~40B` 变长，数据偏移 `5~15` 层 `×4B = 20B~60B` 指示内核跳过前多少字节切出正文，扩展字节 `= (层数-5)×4B`）；c) **`ack` 非一发一回**：流水线连发 + 累计确认（缺口处死咬催件）+ 全双工顺风车捎带回执；d) **6 大开关=快递属性勾选框**（重点区分第 4 层大写 `ACK` `1bit` 开关 vs 第 3 层小写 `ack` `4B` 数字框，及 `SYN`/`FIN`/`RST`/`PSH`/`URG` 场景）；e) **接收缓存 vs `rwnd`**=内核替忙碌应用暂存数据的菜鸟驿站货架 + 门口剩余空位告示牌；f) **扩展层 `0~40B`**=按需选配临时便利贴（仅握手贴 `MSS`、仅丢包贴 `SACK`）；g) 补入 **`128·64·32·16｜8·4·2·1` 计网进制秒算尺折叠块/精读提示**（二进制→十进制亮 `1` 相加与连续全 `1` 左邻减 `1` 口诀、4 位一组 `8421` 转十六进制、3 位一组 `421` 转八进制区分） | 🔄 学习中 |
 | `[JAVASE]` | `01-learn/01-Language/01-JavaSE/00-INDEX-JavaSE.md`（预留 `03` 与 `41` 章建档需求） | 用户定制建档备忘（**保留勿删**，开新窗走 `06-NOTE-DISPATCH.md` 时消费）：① `41-现代Java语言特性演进.md`（或独立拆出 `record` 专章）必须以「传统 `class` POJO vs Lombok `@Data` vs `record`」1:1 对照起步，讲透全参头、紧凑构造器、内嵌 `static` 工厂写法及 Entity vs DTO 选型；② `03-常用核心类` 必收 `java.util.Objects`（`requireNonNull`/`equals`/`nonNull`）判空选型指南 | 📌 长期备忘（保留） |
 | `[JAVASE]` | `01-learn/01-Language/01-JavaSE/24-Stream流式处理与Collectors实战.md` | 结合 `Demo1.java` 与后续 Stream 实操检验（**保留勿删**）：① 单点极简 `List<String>` 算子铺垫 → 业务对象链式流；② 黑马老写法（两参 `toMap` 遇重键炸异常、`Collectors.toList()`）vs JDK 21 `.toList()` 与三参防崩 `toMap` 对照 | ⏳ 待回桌实操采样（保留） |
+
+<details>
+<summary>📎 待落盘 `21` 章第 3 节两张 SVG 源码暂存（供新窗口/本地微创直取，落盘笔记后随同上表条目一并清空）</summary>
+
+#### 图 1：TCP 20B 固定首部「5 层抽屉柜（每层 32 bit = 4B）」比例 SVG
+
+```html
+<svg viewBox="0 0 680 336" xmlns="http://www.w3.org/2000/svg">
+<style>
+text{font-family:'Google Sans Flex',var(--font-family,'Google Sans',sans-serif);font-weight:400;stroke:none}
+.h-lbl{font-size:15px;fill:var(--text-primary,#000000);fill:light-dark(#000000,#e6e6e6)}
+.h-sub{font-size:13px;fill:var(--text-secondary,#6b6b6b);fill:light-dark(#6b6b6b,#969696)}
+.h-code{font-family:'Google Sans Code',ui-monospace,monospace;font-size:13px;font-style:italic;fill:var(--text-primary,#000000);fill:light-dark(#000000,#e6e6e6)}
+.h-box{fill:var(--bg-card,#eceae6);fill:light-dark(#eceae6,#24262b);stroke:#4a5058;stroke:light-dark(#4a5058,#b8bcc2);stroke-width:1.1}
+.h-alt{fill:var(--bg,#f6f5f2);fill:light-dark(#f6f5f2,#1b1d21)}
+.h-foc{fill:var(--accent-container,#dcf1ff);fill:light-dark(#dcf1ff,#1b2e47)}
+.h-foci{fill:#c5e6ff;fill:light-dark(#c5e6ff,#233d5e)}
+.h-opt{fill:var(--grid,#e4e2dd);fill:light-dark(#e4e2dd,#16181c);stroke:#888c92;stroke:light-dark(#888c92,#70757d);stroke-width:0.9}
+.h-sep{fill:none;stroke:#888c92;stroke:light-dark(#888c92,#70757d);stroke-width:0.9}
+.h-fsep{fill:none;stroke:var(--accent,#3186ff);stroke:light-dark(#3186ff,#9dd2ff);stroke-width:1.1}
+</style>
+<defs>
+<clipPath id="tcp-cab"><rect x="84" y="38" width="576" height="240" rx="14" fill="#000000"/></clipPath>
+</defs>
+<text class="h-sub" x="84" y="24" dominant-baseline="central">0 bit</text>
+<text class="h-sub" x="156" y="24" text-anchor="middle" dominant-baseline="central">4</text>
+<text class="h-sub" x="264" y="24" text-anchor="middle" dominant-baseline="central">10</text>
+<text class="h-sub" x="372" y="24" text-anchor="middle" dominant-baseline="central">16 bit (2B 中线)</text>
+<text class="h-sub" x="660" y="24" text-anchor="end" dominant-baseline="central">31 bit (每层 4B)</text>
+<g clip-path="url(#tcp-cab)">
+<rect class="h-alt" x="84" y="38" width="576" height="48"/>
+<rect class="h-box" x="84" y="86" width="576" height="48" stroke="none"/>
+<rect class="h-alt" x="84" y="134" width="576" height="48"/>
+<rect class="h-foc" x="84" y="182" width="576" height="48"/>
+<rect class="h-foci" x="84" y="182" width="72" height="48"/>
+<rect class="h-foci" x="264" y="182" width="108" height="48"/>
+<rect class="h-box" x="84" y="230" width="576" height="48" stroke="none"/>
+<line class="h-sep" x1="372" y1="38" x2="372" y2="86"/>
+<line class="h-sep" x1="84" y1="86" x2="660" y2="86"/>
+<line class="h-sep" x1="84" y1="134" x2="660" y2="134"/>
+<line class="h-fsep" x1="84" y1="182" x2="660" y2="182"/>
+<line class="h-fsep" x1="156" y1="182" x2="156" y2="230"/>
+<line class="h-fsep" x1="264" y1="182" x2="264" y2="230"/>
+<line class="h-fsep" x1="372" y1="182" x2="372" y2="230"/>
+<line class="h-fsep" x1="84" y1="230" x2="660" y2="230"/>
+<line class="h-sep" x1="372" y1="230" x2="372" y2="278"/>
+</g>
+<rect x="84" y="38" width="576" height="240" rx="14" fill="none" stroke="#4a5058" style="stroke:light-dark(#4a5058,#b8bcc2);stroke-width:1.15"/>
+<rect class="h-opt" x="84" y="286" width="576" height="36" rx="10"/>
+<text class="h-sub" x="74" y="62" text-anchor="end" dominant-baseline="central">1层 4B</text>
+<text class="h-sub" x="74" y="110" text-anchor="end" dominant-baseline="central">2层 4B</text>
+<text class="h-sub" x="74" y="158" text-anchor="end" dominant-baseline="central">3层 4B</text>
+<text class="h-sub" x="74" y="206" text-anchor="end" dominant-baseline="central">4层 4B</text>
+<text class="h-sub" x="74" y="254" text-anchor="end" dominant-baseline="central">5层 4B</text>
+<text class="h-sub" x="74" y="304" text-anchor="end" dominant-baseline="central">扩展层</text>
+<text class="h-lbl" x="228" y="54" text-anchor="middle" dominant-baseline="central">源端口号 (2B)</text>
+<text class="h-sub" x="228" y="72" text-anchor="middle" dominant-baseline="central">寄件进程门牌 (16 bit)</text>
+<text class="h-lbl" x="516" y="54" text-anchor="middle" dominant-baseline="central">目的端口号 (2B)</text>
+<text class="h-sub" x="516" y="72" text-anchor="middle" dominant-baseline="central">收件进程门牌 (16 bit)</text>
+<text class="h-lbl" x="372" y="102" text-anchor="middle" dominant-baseline="central">序号 seq (4B / 32 bit)</text>
+<text class="h-sub" x="372" y="120" text-anchor="middle" dominant-baseline="central">本段携带的第 1 个数据字节编号</text>
+<text class="h-lbl" x="372" y="150" text-anchor="middle" dominant-baseline="central">确认号 ack (4B / 32 bit)</text>
+<text class="h-sub" x="372" y="168" text-anchor="middle" dominant-baseline="central">捎带催件回执：期望收到对方的下一字节编号</text>
+<text class="h-sub" x="120" y="198" text-anchor="middle" dominant-baseline="central">数据偏移</text>
+<text class="h-code" x="120" y="216" text-anchor="middle" dominant-baseline="central">4bit</text>
+<text class="h-sub" x="210" y="198" text-anchor="middle" dominant-baseline="central">保留</text>
+<text class="h-sub" x="210" y="216" text-anchor="middle" dominant-baseline="central">6bit 全0</text>
+<text class="h-sub" x="318" y="198" text-anchor="middle" dominant-baseline="central">6 大开关</text>
+<text class="h-code" x="318" y="216" text-anchor="middle" dominant-baseline="central">U A P R S F</text>
+<text class="h-lbl" x="516" y="198" text-anchor="middle" dominant-baseline="central">接收窗口 rwnd (2B)</text>
+<text class="h-sub" x="516" y="216" text-anchor="middle" dominant-baseline="central">我方接收缓存还剩多少空位</text>
+<text class="h-lbl" x="228" y="246" text-anchor="middle" dominant-baseline="central">检验和 (2B)</text>
+<text class="h-sub" x="228" y="264" text-anchor="middle" dominant-baseline="central">拼 12B 伪首部反码求和</text>
+<text class="h-lbl" x="516" y="246" text-anchor="middle" dominant-baseline="central">紧急指针 (2B)</text>
+<text class="h-sub" x="516" y="264" text-anchor="middle" dominant-baseline="central">仅 URG=1 时有效</text>
+<text class="h-sub" x="372" y="304" text-anchor="middle" dominant-baseline="central">可选扩展选项 (0 ~ 40B，按 4B 整层对齐 → 首部总长 5 ~ 15 层 = 20B ~ 60B)</text>
+</svg>
+```
+
+#### 图 2：数据偏移「一刀切开变长面单与业务正文」示意图 SVG
+
+```html
+<svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+<style>
+text{font-family:'Google Sans Flex',var(--font-family,'Google Sans',sans-serif);font-weight:400;stroke:none}
+.c-lbl{font-size:15px;fill:var(--text-primary,#000000);fill:light-dark(#000000,#e6e6e6)}
+.c-sub{font-size:13px;fill:var(--text-secondary,#6b6b6b);fill:light-dark(#6b6b6b,#969696)}
+.c-fix{fill:var(--bg-card,#eceae6);fill:light-dark(#eceae6,#24262b)}
+.c-ext{fill:var(--accent-container,#dcf1ff);fill:light-dark(#dcf1ff,#1b2e47)}
+.c-pay{fill:var(--bg,#f6f5f2);fill:light-dark(#f6f5f2,#191b1f)}
+.c-out{fill:none;stroke:#4a5058;stroke:light-dark(#4a5058,#b8bcc2);stroke-width:1.1}
+.c-sep{fill:none;stroke:#888c92;stroke:light-dark(#888c92,#70757d);stroke-width:0.9}
+.c-cut{fill:none;stroke:var(--accent,#3186ff);stroke:light-dark(#3186ff,#9dd2ff);stroke-width:1.8;stroke-linecap:round}
+.c-dim{fill:none;stroke:var(--accent,#3186ff);stroke:light-dark(#3186ff,#9dd2ff);stroke-width:1.1}
+</style>
+<defs>
+<clipPath id="pkt-cl"><rect x="32" y="62" width="616" height="54" rx="12" fill="#000000"/></clipPath>
+</defs>
+<text class="c-sub" x="190" y="20" text-anchor="middle" dominant-baseline="central">数据偏移 = 7 层 (7 × 4B = 28B 面单总厚度)</text>
+<path class="c-dim" d="M32 48V38H348V48"/>
+<g clip-path="url(#pkt-cl)">
+<rect class="c-fix" x="32" y="62" width="208" height="54"/>
+<rect class="c-ext" x="240" y="62" width="108" height="54"/>
+<rect class="c-pay" x="348" y="62" width="300" height="54"/>
+<line class="c-sep" x1="240" y1="62" x2="240" y2="116"/>
+</g>
+<rect class="c-out" x="32" y="62" width="616" height="54" rx="12"/>
+<line class="c-cut" x1="348" y1="48" x2="348" y2="132"/>
+<text class="c-lbl" x="136" y="81" text-anchor="middle" dominant-baseline="central">固定首部 20B</text>
+<text class="c-sub" x="136" y="99" text-anchor="middle" dominant-baseline="central">固定 5 层</text>
+<text class="c-lbl" x="294" y="81" text-anchor="middle" dominant-baseline="central">扩展层 8B</text>
+<text class="c-sub" x="294" y="99" text-anchor="middle" dominant-baseline="central">选配 2 层</text>
+<text class="c-lbl" x="498" y="81" text-anchor="middle" dominant-baseline="central">应用层业务数据</text>
+<text class="c-sub" x="498" y="99" text-anchor="middle" dominant-baseline="central">交给 Java 程序的真实货物 (靠 seq 跨包拼装)</text>
+<text class="c-sub" x="348" y="154" text-anchor="middle" dominant-baseline="central">内核按「数据偏移」在此一刀切开：左边撕掉面单，从第 29 字节起才是业务正文</text>
+</svg>
+```
+</details>
